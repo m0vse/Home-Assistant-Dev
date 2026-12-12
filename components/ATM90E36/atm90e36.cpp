@@ -107,7 +107,9 @@ void ATM90E36Component::update() {
 //Setup called by ESP32 setup()
 void ATM90E36Component::setup() {
 	this->spi_setup();
-	this->cs_summary_ = this->cs_->dump_summary();
+	char cs_buffer[64] = {};
+	this->cs_->dump_summary(cs_buffer, sizeof(cs_buffer));
+	this->cs_summary_ = cs_buffer;
 	const char *cs = this->cs_summary_.c_str();
 
 	uint16_t mmode0 = 0x87;  // 3P4W 50Hz
